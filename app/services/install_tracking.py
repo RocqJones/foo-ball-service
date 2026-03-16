@@ -1,3 +1,13 @@
+def delete_user_and_logs(installation_id: str) -> int:
+    """
+    Delete the user profile and all related API usage logs for the given installation_id.
+    Returns the number of deleted user documents (0 or 1).
+    """
+    users = get_collection("users")
+    logs = get_collection("api_usage_logs")
+    user_result = users.delete_one({"installation_id": installation_id})
+    logs.delete_many({"installation_id": installation_id})
+    return user_result.deleted_count
 """
 Installation tracking service.
 

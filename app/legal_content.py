@@ -80,6 +80,8 @@ PRIVACY_POLICY_SECTIONS: List[LegalSection] = [
         bullets=[
             "If you operate your own deployment, you can configure log levels, retention, and access controls.",
             "If you are an end user of a hosted deployment, contact the service owner to request access, correction, or deletion where applicable.",
+               "You may use the service anonymously for up to 4 free requests. After this, Google sign-in is required to continue using the service.",
+               "You can permanently delete your profile and all associated data at any time using the new profile deletion endpoint (see API docs for details).",
         ],
     ),
     LegalSection(
@@ -136,6 +138,8 @@ TERMS_AND_CONDITIONS_SECTIONS: List[LegalSection] = [
             "Some endpoints may require an admin key or other credentials.",
             "You are responsible for maintaining the confidentiality of credentials and for all activity under them.",
             "We may revoke or rotate credentials if misuse is detected.",
+               "Anonymous users may access the service for up to 4 free requests. After this, Google sign-in is enforced.",
+               "You may request permanent deletion of your user profile and all related data at any time via the profile deletion endpoint.",
         ],
     ),
     LegalSection(

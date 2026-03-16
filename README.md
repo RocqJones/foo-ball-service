@@ -947,9 +947,22 @@ All endpoints return standardized responses:
 | `/matches` | POST | `X-Install-Id` | Get matches by competition |
 | `/predictions/today` | GET | `X-Install-Id` | Get H2H predictions |
 | `/predictions/top-picks` | GET | `X-Install-Id` | Get ranked predictions |
-| `/fixtures/ingest` | GET | `X-Install-Id` (2 free, then sign-in) | Trigger ingestion pipeline |
+| `/fixtures/ingest` | GET | `X-Install-Id` (4 free, then sign-in) | Trigger ingestion pipeline |
 | `/auth/firebase` | POST | `X-Install-Id` | Firebase sign-in / upsert user |
 | `/user/me` | GET | `X-Install-Id` + `X-Client-Id` | Full user profile (authenticated only) |
+| `/user/me` | DELETE | `X-Install-Id` + `X-Client-Id` | Delete user profile and all logs |
+
+**Free Tier:**
+- You may use the service anonymously for up to 4 free requests. After this, Google sign-in is required to continue using the service.
+- Authenticated users can view and permanently delete their profile and all associated data using `/user/me` endpoints.
+
+#### Example: Delete your profile
+
+```bash
+curl -X DELETE https://your-api-url/user/me \
+  -H "X-Install-Id: a1b2c3d4-uuid-generated-on-first-install" \
+  -H "X-Client-Id: <firebase-uid>"
+```
 
 ### Android Request Headers
 
